@@ -30,7 +30,7 @@
       <Texto texto={proyecto.enlace} />
     {/if}
     {#if hrefDemo}
-      <EnlaceExterno href={hrefDemo}>Live demo<span class="sr"> of {proyecto.nombre}</span></EnlaceExterno>
+      <EnlaceExterno href={hrefDemo}>Live demo <span class="sr">of {proyecto.nombre}</span></EnlaceExterno>
     {/if}
   </p>
 </article>
