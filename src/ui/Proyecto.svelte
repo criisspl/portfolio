@@ -10,6 +10,8 @@
 
   const { proyecto }: Props = $props();
   const href = $derived(hrefPublico(proyecto.enlace));
+  // La demo es opcional: solo se muestra si hay una URL https válida.
+  const hrefDemo = $derived(proyecto.demo === undefined ? null : hrefPublico(proyecto.demo));
 </script>
 
 <article class="tarjeta">
@@ -26,6 +28,9 @@
       <EnlaceExterno {href}>View {proyecto.nombre} on GitHub</EnlaceExterno>
     {:else}
       <Texto texto={proyecto.enlace} />
+    {/if}
+    {#if hrefDemo}
+      <EnlaceExterno href={hrefDemo}>Live demo<span class="sr"> of {proyecto.nombre}</span></EnlaceExterno>
     {/if}
   </p>
 </article>
@@ -45,6 +50,12 @@
   p {
     margin: 0;
     max-width: var(--ancho-lectura);
+  }
+  .enlace {
+    align-items: center;
+    column-gap: var(--espacio-6);
+    display: flex;
+    flex-wrap: wrap;
   }
   .etiquetas {
     display: flex;

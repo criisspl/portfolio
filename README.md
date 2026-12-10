@@ -70,6 +70,8 @@ Todos los textos personales están en `src/data/contenido.ts`. Un texto pendient
 
 Para rellenarlo, sustituye la cadena por el texto real. No hace falta tocar nada más.
 
+Cada proyecto puede llevar un campo opcional `demo` (URL `https:` de la demo desplegada): si existe, la tarjeta muestra un enlace «Live demo» junto al de GitHub. Si no se define, no se muestra nada y no cuenta como marcador.
+
 `npm run comprobar-marcadores` lista los campos pendientes y termina con código 1 si hay alguno. Solo lee `src/data/contenido.ts`. CI lo ejecuta únicamente en `push` a `main`, después de `validate`: mientras haya marcadores, el job `validate` falla en `main` y `desplegar` no corre, así que no se publica un portfolio a medias. En las PR no se ejecuta.
 
 ## Sistema de diseño

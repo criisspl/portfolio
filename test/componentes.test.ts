@@ -32,6 +32,22 @@ describe("Proyecto.svelte", () => {
     expect(pendiente).toContain("data-marcador");
   });
 
+  it("muestra el enlace a la demo solo si hay una URL https válida", () => {
+    const sinDemo = render(Proyecto, { props: { proyecto } }).body;
+    expect(sinDemo).not.toContain("Live demo");
+    const conDemo = render(Proyecto, {
+      props: { proyecto: { ...proyecto, demo: "https://demo.ejemplo.dev" } }
+    }).body;
+    expect(conDemo).toContain('href="https://demo.ejemplo.dev"');
+    expect(conDemo).toContain("Live demo");
+    expect(conDemo).toContain(" of Demo");
+    expect(conDemo).toContain("View Demo on GitHub");
+    for (const demo of ["javascript:alert(1)", "TODO: demo", "http://inseguro.dev"]) {
+      const body = render(Proyecto, { props: { proyecto: { ...proyecto, demo } } }).body;
+      expect(body).not.toContain("Live demo");
+    }
+  });
+
   it("no enlaza un javascript:", () => {
     const { body } = render(Proyecto, {
       props: { proyecto: { ...proyecto, enlace: "javascript:alert(1)" } }
