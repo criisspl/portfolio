@@ -39,12 +39,11 @@ describe("Proyecto.svelte", () => {
       props: { proyecto: { ...proyecto, demo: "https://demo.ejemplo.dev" } }
     }).body;
     expect(conDemo).toContain('href="https://demo.ejemplo.dev"');
-    expect(conDemo).toContain("Live demo");
     expect(conDemo).toContain('Live demo <span class="sr">of Demo</span>');
     expect(conDemo).toContain("View Demo on GitHub");
     for (const demo of ["javascript:alert(1)", "TODO: demo", "http://inseguro.dev"]) {
       const body = render(Proyecto, { props: { proyecto: { ...proyecto, demo } } }).body;
-      expect(body).not.toContain("Live demo");
+      expect(body, demo).not.toContain("Live demo");
     }
   });
 
