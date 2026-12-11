@@ -23,13 +23,16 @@ describe("listarPendientes", () => {
       ...relleno,
       nombre: "TODO: nombre",
       sobreMi: ["Uno", "TODO: dos"],
-      proyectos: [{ ...proyecto, enlace: "TODO: enlace", tecnologias: ["Svelte", "TODO: otra"] }],
+      proyectos: [
+        { ...proyecto, enlace: "TODO: enlace", demo: "TODO: demo", tecnologias: ["Svelte", "TODO: otra"] }
+      ],
       contactos: [contacto, { etiqueta: "GitHub", valor: "TODO: usuario", prefijo: "https://github.com/" }]
     };
     expect(listarPendientes(contenido)).toEqual([
       "nombre",
       "sobreMi[1]",
       "proyectos[0].enlace",
+      "proyectos[0].demo",
       "proyectos[0].tecnologias[1]",
       "contactos[1].valor"
     ]);
