@@ -1,9 +1,7 @@
 {
   "$schema": "./node_modules/oxlint/configuration_schema.json",
   "env": {
-    "builtin": true,
-    "browser": true,
-    "node": true
+    "builtin": true
   },
   "ignorePatterns": ["dist/", "coverage/", "test-results/", "playwright-report/"],
   "rules": {
@@ -144,6 +142,12 @@
       "files": ["test/**/*.ts", "e2e/**/*.ts", "scripts/**/*.mjs", "*.config.ts", "*.config.js"],
       "env": {
         "node": true
+      }
+    },
+    {
+      "files": ["**/*.js", "**/*.mjs"],
+      "rules": {
+        "no-undef": "error"
       }
     }
   ]
