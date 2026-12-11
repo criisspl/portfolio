@@ -32,9 +32,9 @@ npm run dev
 | `npm run dev`                  | Servidor de desarrollo de Vite.                                    |
 | `npm run build`                | Compila a `dist/`, crea `dist/404.html` y prerenderiza la portada. |
 | `npm run preview`              | Sirve `dist/` en el puerto 4173 (falla si está ocupado).           |
-| `npm run lint`                 | ESLint sobre todo el repo.                                         |
-| `npm run format`               | Prettier, escribe los cambios.                                     |
-| `npm run format:check`         | Prettier, solo comprueba.                                          |
+| `npm run lint`                 | oxlint en `.ts`/`.js` y ESLint en los `.svelte`.                   |
+| `npm run format`               | oxfmt, escribe los cambios.                                        |
+| `npm run format:check`         | oxfmt, solo comprueba.                                             |
 | `npm run typecheck`            | `svelte-check` con `--fail-on-warnings`.                           |
 | `npm test`                     | Tests unitarios con Vitest.                                        |
 | `npm run comprobar-marcadores` | Falla si quedan textos pendientes en `src/data/contenido.ts`.      |
