@@ -15,7 +15,8 @@ export const contenido = {
       descripcion:
         "Web app that finds your color palette, body type and style, stores your clothes and builds outfits for the occasion and the weather. Data stays on your device; AI is optional and asks permission.",
       tecnologias: ["Svelte 5", "TypeScript", "Vite", "IndexedDB", "Cloudflare Workers"],
-      enlace: "https://github.com/criisspl/showroom"
+      enlace: "https://github.com/criisspl/showroom",
+      demo: "https://showroom.santosplazacristina.workers.dev/"
     },
     {
       nombre: "commitcat",
@@ -43,14 +44,16 @@ export const contenido = {
       descripcion:
         "Upload your CV as a PDF, say what you're looking for, and AI scores job offers from 0 to 100 by how well they fit you. Data stays in your browser; use the app's AI or your own, including local Ollama.",
       tecnologias: ["Next.js", "TypeScript", "Dexie", "Upstash", "Groq", "Ollama"],
-      enlace: "https://github.com/criisspl/buscador-ofertas"
+      enlace: "https://github.com/criisspl/buscador-ofertas",
+      demo: "https://buscador-ofertas-gamma.vercel.app/"
     },
     {
       nombre: "Finance tracker",
       descripcion:
         "Personal finance web app that compares your monthly income and spending against 6 money rules. Your data is encrypted in the browser with a password only you know: the server stores a block nobody else can read.",
       tecnologias: ["React 19", "TypeScript", "Vite", "Supabase", "Web Crypto", "Vitest"],
-      enlace: "https://github.com/criisspl/gestor-finanzas"
+      enlace: "https://github.com/criisspl/gestor-finanzas",
+      demo: "https://gestor-finanzas-8rd.pages.dev/"
     }
   ],
   contactos: [

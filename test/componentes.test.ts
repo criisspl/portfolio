@@ -32,6 +32,19 @@ describe("Proyecto.svelte", () => {
     expect(pendiente).toContain("data-marcador");
   });
 
+  it("enlaza la demo en vivo cuando la hay, antes que GitHub", () => {
+    const { body } = render(Proyecto, {
+      props: { proyecto: { ...proyecto, demo: "https://demo.ejemplo.dev" } }
+    });
+    expect(body).toContain('href="https://demo.ejemplo.dev"');
+    expect(body).toContain("Try Demo live");
+    expect(body.indexOf("demo.ejemplo.dev")).toBeLessThan(body.indexOf('href="https://ejemplo.dev"'));
+    expect(render(Proyecto, { props: { proyecto } }).body).not.toContain("Try Demo live");
+    expect(
+      render(Proyecto, { props: { proyecto: { ...proyecto, demo: "http://demo.ejemplo.dev" } } }).body
+    ).not.toContain("Try Demo live");
+  });
+
   it("no enlaza un javascript:", () => {
     const { body } = render(Proyecto, {
       props: { proyecto: { ...proyecto, enlace: "javascript:alert(1)" } }

@@ -10,6 +10,7 @@
 
   const { proyecto }: Props = $props();
   const href = $derived(hrefPublico(proyecto.enlace));
+  const demo = $derived(proyecto.demo ? hrefPublico(proyecto.demo) : null);
 </script>
 
 <article class="tarjeta">
@@ -22,6 +23,9 @@
     {/each}
   </ul>
   <p class="enlace">
+    {#if demo}
+      <EnlaceExterno href={demo}>Try {proyecto.nombre} live</EnlaceExterno>
+    {/if}
     {#if href}
       <EnlaceExterno {href}>View {proyecto.nombre} on GitHub</EnlaceExterno>
     {:else}
@@ -45,6 +49,11 @@
   p {
     margin: 0;
     max-width: var(--ancho-lectura);
+  }
+  .enlace {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--espacio-2) var(--espacio-4);
   }
   .etiquetas {
     display: flex;
