@@ -4,6 +4,8 @@ export interface Proyecto {
   tecnologias: string[];
   /** Enlace público; marcador TODO si aún no hay uno. */
   enlace: string;
+  /** Demo en vivo (https), si la hay; marcador TODO si aún no está publicada. */
+  demo?: string;
 }
 
 export interface Contacto {

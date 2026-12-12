@@ -18,6 +18,11 @@ describe("listarPendientes", () => {
     expect(listarPendientes(relleno)).toEqual([]);
   });
 
+  it("marca la demo si es un marcador", () => {
+    const contenido: Contenido = { ...relleno, proyectos: [{ ...proyecto, demo: "TODO: demo" }] };
+    expect(listarPendientes(contenido)).toEqual(["proyectos[0].demo"]);
+  });
+
   it("devuelve la ruta de cada campo pendiente", () => {
     const contenido: Contenido = {
       ...relleno,
